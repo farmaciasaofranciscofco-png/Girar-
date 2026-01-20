@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Girar imagem</title>
+</head>
+<body>
+
+<h2>Girar imagem</h2>
+
+<input type="file" accept="image/*" onchange="loadImage(event)">
+<br><br>
+
+<button onclick="rotate(90)">90°</button>
+<button onclick="rotate(180)">180°</button>
+<button onclick="rotate(270)">270°</button>
+<button onclick="rotate(0)">Resetar</button>
+
+<br><br>
+<img id="img" style="max-width:90%">
+
+<script>
+let angle = 0;
+
+function loadImage(e){
+    const img = document.getElementById("img");
+    img.src = URL.createObjectURL(e.target.files[0]);
+    angle = 0;
+    img.style.transform = "rotate(0deg)";
+}
+
+function rotate(a){
+    angle = a;
+    document.getElementById("img").style.transform =
+        "rotate(" + angle + "deg)";
+}
+</script>
+
+</body>
+</html>
